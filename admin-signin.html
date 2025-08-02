@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Sign In - Awan Traders</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f9fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .login-box {
+      background-color: #fff;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 320px;
+    }
+
+    .login-box h2 {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.75rem;
+      margin: 0.5rem 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      width: 100%;
+      padding: 0.75rem;
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      margin-top: 1rem;
+      cursor: pointer;
+    }
+
+    .error {
+      color: red;
+      text-align: center;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+            <a  style="margin-left: 100px;" href="#"><img src="../asset/images/awanlogo.png " width="100px" alt=""></a>
+
+    <h2>Admin Login</h2>
+    <input type="email" id="email" placeholder="Admin Email" />
+    <input type="password" id="password" placeholder="Password" />
+    <button onclick="adminLogin()">Sign In</button>
+    <div class="error" id="error"></div>
+  </div>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+
+  <script>
+    const firebaseConfig = {
+   apiKey: "AIzaSyBZcXcyEty5utWjJyMczuyRRS3kfDACHMw",
+      authDomain: "fir-online-signup.firebaseapp.com",
+      projectId: "fir-online-signup",
+     storageBucket: "fir-online-signup.appspot.com",
+      messagingSenderId: "992028341067",
+      appId: "1:992028341067:web:03dc8d3cb38866a777aece",
+      measurementId: "G-9KGNP5C3SQ"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+
+    const ADMIN_EMAIL = "admin@awantraders.com";
+    const ADMIN_PASSWORD = "worldcup123."; 
+function adminLogin() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value.trim();
+  const errorDiv = document.getElementById("error");
+
+  auth.signInWithEmailAndPassword(email, password)
+    .then((userCredential) => {
+      const user = userCredential.user;
+      if (user.email === ADMIN_EMAIL) {
+        window.location.href = "admin-list.html"; // ✅ Access granted
+      } else {
+        errorDiv.textContent = "Access denied: Not authorized.";
+        auth.signOut(); // ✅ Log them out if not admin
+      }
+    })
+    .catch((error) => {
+      errorDiv.textContent = error.message;
+    });
+}
+
+    
+  </script>
+</body>
+</html>
