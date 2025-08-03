@@ -92,7 +92,7 @@ function adminLogin() {
     .then((userCredential) => {
       const user = userCredential.user;
       if (user.email === ADMIN_EMAIL) {
-        window.location.href = "admin-list.html"; // ✅ Access granted
+        window.location.href = "admin.html"; // ✅ Access granted
       } else {
         errorDiv.textContent = "Access denied: Not authorized.";
         auth.signOut(); // ✅ Log them out if not admin
